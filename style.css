@@ -348,8 +348,6 @@ main>section {
 /* Tools */
 .tools {
   margin-top: 56px;
-  padding-top: 32px;
-  border-top: 1px solid #ccc;
 }
 
 .tools h3 {
@@ -944,4 +942,72 @@ nav a[aria-current="page"] {
 /* Smaller stat text inside the outcome cards so each one fits on a single line */
 .cs-block .cs-outcomes .cs-metric {
   font-size: 1.5rem;
+}
+
+
+/* for the contact section footer */
+#contact {
+  text-align: center;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+
+/* Remove the divider lines above My projects and Contact */
+#work,
+#contact {
+  border-top: none;
+  padding-top: 0;
+}
+
+
+
+/* for the philosophy section */
+
+.philosophy-quote {
+  margin: 3rem 0 0;
+  padding-left: 1.5rem;
+  border-left: 4px solid #c4623c;
+}
+
+.philosophy-quote p {
+  font-family: "Lora", serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.philosophy-quote cite {
+  display: block;
+  margin-top: 1.25rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #78706a;
 }
