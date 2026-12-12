@@ -1,4 +1,4 @@
-/* ---------- Design tokens: colours, fonts, spacing ---------- */
+/* ========== Design tokens: colours, fonts, spacing ========== */
 :root {
   --paper: #f5f6f3;
   --ink: #1c2430;
@@ -14,7 +14,7 @@
   --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 
-/* ---------- Base ---------- */
+/* ========== Base ========== */
 * {
   box-sizing: border-box;
 }
@@ -51,7 +51,7 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
-/* ---------- Header ---------- */
+/* ========== Header ========== */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -85,7 +85,12 @@ a:focus-visible,
   text-decoration: underline;
 }
 
-/* ---------- Layout shared by main sections ---------- */
+.site-header nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ========== Layout shared by main sections ========== */
 main>section {
   max-width: var(--page-width);
   margin: 0 auto;
@@ -105,70 +110,119 @@ main>section {
   margin-bottom: 2rem;
 }
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  padding-top: 4rem;
-  padding-bottom: 3rem;
+/* No divider line above Selected Works and Contact */
+#work,
+#contact {
+  border-top: none;
+  padding-top: 0;
 }
 
+/* ========== Hero (home and contact pages) ========== */
+/* Fills the screen below the header (about 80px tall) */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  align-content: center;
+}
+
+/* Also used for the small "About" label */
 .hero-intro {
   color: var(--ink-soft);
   margin-bottom: 1.25rem;
 }
 
+.hero .hero-intro {
+  margin-bottom: 24px;
+}
+
 .hero h1 {
   font-size: clamp(2.25rem, 6vw, 4.25rem);
   font-weight: 700;
+  line-height: 1.25;
   max-width: 16em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 32px;
 }
 
 .hero-sub {
   font-size: 1.25rem;
   color: var(--ink-soft);
   max-width: 34em;
-  margin-bottom: 2rem;
+  margin-bottom: 40px;
 }
 
+/* ========== Buttons and links ========== */
 .button {
   display: inline-block;
   background: var(--ink);
   color: var(--paper);
   padding: 0.85rem 1.5rem;
+  border: 1px solid var(--ink);
   border-radius: 0.25rem;
   text-decoration: none;
   font-weight: 600;
 }
 
-.button:hover {
-  background: var(--blue);
+/* <button> elements don't use the page font unless told to */
+button.button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-/* The one memorable element: a sticky note, a nod to workshop facilitation */
-.sticky {
-  display: none;
-  width: 13rem;
-  padding: 1.25rem;
-  background: var(--sticky);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.1rem;
-  line-height: 1.3;
-  transform: rotate(3deg);
-  box-shadow: 0 0.75rem 1.5rem rgba(28, 36, 48, 0.12);
+.copy-email {
+  min-width: 220px; /* stops the width jumping when the label changes */
 }
 
-@media (min-width: 62rem) {
-  .sticky {
-    display: block;
-    position: absolute;
-    right: var(--gutter);
-    bottom: 3rem;
-  }
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-/* ---------- Work list ---------- */
+.social-links a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Blue on hover, and when reached with the Tab key */
+.button:hover,
+.button:focus-visible,
+.social-links a:hover,
+.social-links a:focus-visible {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+
+/* ========== Contact ========== */
+/* Contact section at the bottom of the home and about pages */
+#contact {
+  text-align: center;
+}
+
+#contact p {
+  margin-bottom: 1.5rem;
+}
+
+/* Contact page: LinkedIn and Behance line up on the left */
+.hero .social-links {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+
+/* ========== Work list ========== */
 .work-list {
   list-style: none;
   margin: 0;
@@ -238,48 +292,7 @@ main>section {
   }
 }
 
-/* ---------- Approach ---------- */
-.approach-grid {
-  display: grid;
-  gap: 2rem;
-}
-
-.approach-grid h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.approach-grid p {
-  color: var(--ink-soft);
-}
-
-@media (min-width: 50rem) {
-  .approach-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-  }
-}
-
-/* ---------- About and Contact ---------- */
-.about-text {
-  max-width: 38em;
-  font-size: 1.2rem;
-}
-
-#contact p {
-  margin-bottom: 1.5rem;
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  max-width: var(--page-width);
-  margin: 4.5rem auto 0;
-  padding: 2rem var(--gutter);
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-}
-
-/* About page */
+/* ========== About page ========== */
 .about-intro {
   display: flex;
   flex-wrap: wrap;
@@ -305,11 +318,43 @@ main>section {
 
 .about-text {
   flex: 1 1 360px;
+  max-width: 38em;
+  font-size: 1.2rem;
+}
+
+.about-text h1 {
+  margin-bottom: 24px;
 }
 
 .section-intro {
   max-width: 760px;
   margin: 0 0 28px;
+}
+
+/* Design philosophy quote */
+
+.philosophy-quote {
+  margin: 3rem 0 0;
+  padding-left: 1.5rem;
+  border-left: 4px solid #c4623c;
+}
+
+.philosophy-quote p {
+  font-family: "Lora", serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.philosophy-quote cite {
+  display: block;
+  margin-top: 1.25rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #78706a;
 }
 
 /* Different hats: roles */
@@ -490,80 +535,16 @@ main>section {
   }
 }
 
-nav a[aria-current="page"] {
-  font-weight: 600;
-  text-decoration: underline;
+/* ========== Footer ========== */
+.site-footer {
+  max-width: var(--page-width);
+  margin: 4.5rem auto 0;
+  padding: 2rem var(--gutter);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
-/* How I work: process steps */
-.process {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 40px;
-}
-
-.process-step {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-weight: 700;
-  font-size: 18px;
-  border: 2px solid #999;
-  background: #f2f2f2;
-}
-
-/* The arrow after every step except the last */
-.process-step:not(:last-child)::after {
-  content: "→";
-  content: "→" / "";
-  position: absolute;
-  top: 50%;
-  right: -42px;
-  width: 40px;
-  transform: translateY(-50%);
-  text-align: center;
-  font-size: 24px;
-  font-weight: 400;
-  color: #555;
-}
-
-@media (max-width: 1000px) {
-  .process {
-    flex-direction: column;
-    gap: 36px;
-  }
-
-  .process-step {
-    flex: none;
-    height: 64px;
-  }
-
-  .process-step:not(:last-child)::after {
-    content: "↓";
-    content: "↓" / "";
-    top: auto;
-    bottom: -38px;
-    left: 0;
-    right: 0;
-    width: auto;
-    height: 36px;
-    line-height: 36px;
-    transform: none;
-  }
-}
-
-.about-text h1 {
-  margin-bottom: 24px;
-}
-
-/* ===== Case study pages ===== */
+/* ========== Case study pages ========== */
 
 /* The wrapper keeps .section's left and right padding (so everything lines up
    with the header) but removes its divider line and vertical padding. */
@@ -758,10 +739,6 @@ nav a[aria-current="page"] {
   height: 360px;
 }
 
-.cs-block .cs-wide img {
-  height: 360px;
-}
-
 /* Large process image */
 .cs-block .cs-figure--large {
   margin-top: 24px;
@@ -944,70 +921,114 @@ nav a[aria-current="page"] {
   font-size: 1.5rem;
 }
 
+/* ========== Not used on the home, about or contact pages ========== */
+/* Delete these only after checking your case study pages don't use them */
 
-/* for the contact section footer */
-#contact {
-  text-align: center;
-}
-
-.social-links {
-  list-style: none;
-  padding: 0;
-  margin: 32px 0 0;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.social-links a {
-  display: inline-block;
-  padding: 8px 16px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  text-decoration: none;
-  color: inherit;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.social-links a:hover,
-.social-links a:focus-visible {
-  background-color: var(--blue);
-  border-color: var(--blue);
-  color: var(--paper);
-}
-
-/* Remove the divider lines above My projects and Contact */
-#work,
-#contact {
-  border-top: none;
-  padding-top: 0;
-}
-
-
-
-/* for the philosophy section */
-
-.philosophy-quote {
-  margin: 3rem 0 0;
-  padding-left: 1.5rem;
-  border-left: 4px solid #c4623c;
-}
-
-.philosophy-quote p {
-  font-family: "Lora", serif;
+/* The one memorable element: a sticky note, a nod to workshop facilitation */
+.sticky {
+  display: none;
+  width: 13rem;
+  padding: 1.25rem;
+  background: var(--sticky);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-size: 1.1rem;
   line-height: 1.3;
-  margin: 0;
+  transform: rotate(3deg);
+  box-shadow: 0 0.75rem 1.5rem rgba(28, 36, 48, 0.12);
 }
 
-.philosophy-quote cite {
-  display: block;
-  margin-top: 1.25rem;
-  font-style: normal;
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #78706a;
+@media (min-width: 62rem) {
+  .sticky {
+    display: block;
+    position: absolute;
+    right: var(--gutter);
+    bottom: 3rem;
+  }
+}
+
+/* ========== Approach ========== */
+.approach-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.approach-grid h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.approach-grid p {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 50rem) {
+  .approach-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+/* How I work: process steps */
+.process {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+}
+
+.process-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  border: 2px solid #999;
+  background: #f2f2f2;
+}
+
+/* The arrow after every step except the last */
+.process-step:not(:last-child)::after {
+  content: "→";
+  content: "→" / "";
+  position: absolute;
+  top: 50%;
+  right: -42px;
+  width: 40px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 24px;
+  font-weight: 400;
+  color: #555;
+}
+
+@media (max-width: 1000px) {
+  .process {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .process-step {
+    flex: none;
+    height: 64px;
+  }
+
+  .process-step:not(:last-child)::after {
+    content: "↓";
+    content: "↓" / "";
+    top: auto;
+    bottom: -38px;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 36px;
+    line-height: 36px;
+    transform: none;
+  }
 }
