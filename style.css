@@ -1032,3 +1032,94 @@ button.button {
     transform: none;
   }
 }
+
+/* ========== Sky artwork (home and contact pages) ========== */
+/* A layer behind the header and hero, one screen tall. It scrolls away with the page. */
+.sky-day::before,
+.sky-sunset::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;       /* backup for older browsers */
+  height: 100svh;
+  z-index: -1;         /* sits behind all text and buttons */
+  pointer-events: none; /* never blocks a click */
+  background-repeat: no-repeat;
+  /* cloud and sun sizes: they shrink on narrow screens */
+  --big: clamp(190px, 36vw, 520px);
+  --mid: clamp(140px, 26vw, 360px);
+  --small: clamp(100px, 20vw, 300px);
+  --sun: clamp(190px, 28vw, 380px);
+}
+
+/* Daytime sky (home). Layers listed first are drawn on top. */
+.sky-day::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23E4EFFC' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23E4EFFC' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23E4EFFC' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='930 20 370 340' width='370' height='340'%3E%3Cpolygon points='1280,170 1195,317.9 1025,317.9 940,170 1025,22.1 1195,22.1' fill='%23FFFFFF' opacity='0.22'/%3E%3Cpolygon points='1215,170 1162.5,261.35 1057.5,261.35 1005,170 1057.5,78.65 1162.5,78.65' fill='%23FFFFFF' opacity='0.32'/%3E%3Ccircle cx='1110' cy='170' r='38' fill='%23FFFFFF'/%3E%3Cpolygon points='1034,285 1017,314.58 983,314.58 966,285 983,255.42 1017,255.42' fill='%23FFFFFF' opacity='0.4'/%3E%3Cpolygon points='971,335 963,348.92 947,348.92 939,335 947,321.08 963,321.08' fill='%23FFFFFF' opacity='0.5'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #b9d8f8 0%, #e3f0fd 70%, var(--paper) 100%);
+  background-position:
+    right -40px bottom -10px,   /* large cloud */
+    right 18% bottom -30px,     /* cloud overlapping it */
+    left -30px bottom -30px,    /* left cloud */
+    right top,                  /* sun */
+    center;
+  background-size: var(--big), var(--mid), var(--small), var(--sun), 100% 100%;
+}
+
+/* Sunset sky (contact) */
+.sky-sunset::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23FFAA85'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23F58E94' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23F29BB4'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23C99AD0' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-82 -92 326 152' width='326' height='152'%3E%3Cg fill='%23F29BB4'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3Cg fill='%23C99AD0' transform='translate%2814 22%29'%3E%3Ccircle cx='0' cy='0' r='46'/%3E%3Ccircle cx='58' cy='-34' r='58'/%3E%3Ccircle cx='128' cy='-16' r='50'/%3E%3Ccircle cx='186' cy='8' r='38'/%3E%3Ccircle cx='-48' cy='16' r='34'/%3E%3Crect x='-48' y='0' width='234' height='220'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='930 370 370 300' width='370' height='300'%3E%3Cpolygon points='1300,520 1215,667.9 1045,667.9 960,520 1045,372.1 1215,372.1' fill='%23FFF1D6' opacity='0.22'/%3E%3Cpolygon points='1235,520 1182.5,611.35 1077.5,611.35 1025,520 1077.5,428.65 1182.5,428.65' fill='%23FFF1D6' opacity='0.32'/%3E%3Ccircle cx='1130' cy='520' r='38' fill='%23FFF1D6'/%3E%3Cpolygon points='1032,445 1016,472.84 984,472.84 968,445 984,417.16 1016,417.16' fill='%23FFF1D6' opacity='0.4'/%3E%3Cpolygon points='965,410 957.5,423.05 942.5,423.05 935,410 942.5,396.95 957.5,396.95' fill='%23FFF1D6' opacity='0.5'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #bfb2e6 0%, #e9c3e0 38%, #ffcbd0 68%, #ffddc2 90%, var(--paper) 100%);
+  background-position:
+    right -40px bottom -10px,
+    right 18% bottom -30px,
+    left -30px bottom -30px,
+    right bottom 60px,          /* low sun */
+    center;
+  background-size: var(--big), var(--mid), var(--small), var(--sun), 100% 100%;
+}
+
+/* Darker menu text so it stays readable on lavender */
+.sky-sunset .site-header nav a {
+  color: var(--ink);
+}
+
+/* ========== Cloud drift ========== */
+/* Only the three cloud layers move; the sun and sky colours stay still.
+   Visitors who ask their device to reduce motion see a still sky. */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-day::before {
+    animation: drift-day 14s ease-in-out infinite alternate;
+  }
+
+  .sky-sunset::before {
+    animation: drift-sunset 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift-day {
+  from {
+    background-position: right -64px bottom -10px, right 21% bottom -30px, left -48px bottom -30px, right top, center;
+  }
+  to {
+    background-position: right -16px bottom -10px, right 15% bottom -30px, left -8px bottom -30px, right top, center;
+  }
+}
+
+@keyframes drift-sunset {
+  from {
+    background-position: right -64px bottom -10px, right 21% bottom -30px, left -48px bottom -30px, right bottom 60px, center;
+  }
+  to {
+    background-position: right -16px bottom -10px, right 15% bottom -30px, left -8px bottom -30px, right bottom 60px, center;
+  }
+}
