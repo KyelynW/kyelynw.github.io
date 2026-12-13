@@ -1,0 +1,89 @@
+/* Styles used only by about.html. style.css still supplies the shared look. */
+
+/* ---------- Intro: fills the first screen, like Home and Contact ---------- */
+body.sky-summer {
+  overflow-x: clip;            /* stops sideways scrolling from the full-width scenery */
+}
+
+.about-hero {
+  padding-bottom: clamp(150px, 24vh, 230px);   /* room for the grass */
+}
+
+/* Two decorative layers behind the intro: the sky, then the scenery */
+.about-hero::before,
+.about-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;                 /* behind the text */
+  pointer-events: none;
+}
+
+.about-hero::before {
+  top: -100px;                 /* reaches up behind the header */
+  background: linear-gradient(180deg, #cde8d8 0%, #e0f1df 40%, #eef6dc 75%, var(--paper) 100%);
+}
+
+.about-hero::after {
+  height: clamp(500px, 64vh, 640px);
+  background: url("about-scene.svg") center bottom / 100% 100% no-repeat;
+}
+
+/* ---------- Portrait and text ---------- */
+.about-layout {
+  display: flex;
+  flex-wrap: wrap;             /* stacks on narrow screens */
+  align-items: center;
+  gap: 56px;
+}
+
+.about-photo {
+  flex: 0 0 280px;
+  height: 340px;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.about-text {
+  flex: 1 1 360px;
+  font-size: 1.05rem;
+}
+
+.about-text p + p {
+  margin-top: 16px;
+}
+
+/* ---------- Spacing that replaces the old <br> tags ---------- */
+.philosophy-quote {
+  margin-bottom: 28px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  .about-hero {
+    padding-bottom: 170px;
+  }
+
+  .about-hero::after {
+    height: 240px;
+    background-image: url("about-scene-phone.svg");
+  }
+
+  .about-layout {
+    gap: 24px;
+  }
+
+  .about-photo {
+    flex-basis: 140px;
+    width: 140px;
+    height: 170px;
+  }
+
+  /* flex-basis would set the height once the layout stacks */
+  .about-text {
+    flex-basis: 100%;
+  }
+}
